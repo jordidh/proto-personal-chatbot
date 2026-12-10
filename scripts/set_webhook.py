@@ -13,7 +13,7 @@ import json
 import os
 import sys
 
-from app.telegram import TelegramClient
+from app.telegram import TelegramClient, TelegramError
 
 
 def main() -> None:
@@ -28,8 +28,22 @@ def main() -> None:
     if not base_url.startswith("https://"):
         sys.exit("The webhook URL must use https://")
 
-    result = TelegramClient(token).set_webhook(f"{base_url}/telegram/webhook", secret)
-    print(json.dumps(result, indent=2))
+    telegram = TelegramClient(token)
+    url = f"{base_url}/telegram/webhook"
+    try:
+        bot = telegram.get_me()
+        print(f"Telegram connection OK: bot @{bot.get('username')}")
+        telegram.set_webhook(url, secret)
+        info = telegram.get_webhook_info()
+    except TelegramError as exc:
+        sys.exit(f"Telegram connection FAILED: {exc}")
+
+    print(f"Webhook set to {url}")
+    print(json.dumps(info, indent=2))
+    if info.get("url") != url:
+        sys.exit("Warning: Telegram reports a different webhook URL than the one set.")
+    if info.get("last_error_message"):
+        print(f"Warning: Telegram reports a webhook error: {info['last_error_message']}")
 
 
 if __name__ == "__main__":

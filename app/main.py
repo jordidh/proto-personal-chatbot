@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import asyncio
 import hmac
 import logging
+from contextlib import asynccontextmanager
 from functools import lru_cache
 
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
@@ -13,13 +15,13 @@ from app.config import get_settings
 from app.cv import load_cv
 from app.google_services import GoogleServices
 from app.guards import RateLimiter
-from app.telegram import TelegramClient
+from app.telegram import TelegramClient, TelegramError
 from app.tools import ChatContext
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("chatbot")
-
-app = FastAPI(title="CV chatbot")
+# httpx logs every request URL at INFO, and Telegram URLs contain the bot token.
+logging.getLogger("httpx").setLevel(logging.WARNING)
 
 WELCOME = (
     "Hi! I can answer questions about the CV, send you the PDF, and book a work meeting.\n"
@@ -54,6 +56,49 @@ def get_cv_text() -> str:
     return load_cv(get_settings().cv_path)
 
 
+def check_telegram_connection() -> None:
+    """Logs whether the bot token works and what webhook Telegram has registered."""
+    telegram = get_telegram()
+    try:
+        bot = telegram.get_me()
+    except TelegramError as exc:
+        logger.error("Telegram connection FAILED: %s. Check TELEGRAM_BOT_TOKEN.", exc)
+        return
+    logger.info("Telegram connection OK: bot @%s (id %s)", bot.get("username"), bot.get("id"))
+
+    try:
+        info = telegram.get_webhook_info()
+    except TelegramError as exc:
+        logger.error("Could not read the Telegram webhook: %s", exc)
+        return
+    url = info.get("url") or ""
+    if not url:
+        logger.warning(
+            "Telegram webhook is NOT set. Run scripts/set_webhook.py with this server's URL."
+        )
+        return
+    logger.info(
+        "Telegram webhook set to %s (pending updates: %s)",
+        url,
+        info.get("pending_update_count", 0),
+    )
+    if info.get("last_error_message"):
+        logger.warning(
+            "Telegram reports a webhook error: %s (last at %s)",
+            info["last_error_message"],
+            info.get("last_error_date"),
+        )
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    await asyncio.to_thread(check_telegram_connection)
+    yield
+
+
+app = FastAPI(title="CV chatbot", lifespan=lifespan)
+
+
 def process_message(chat_id: int, text: str | None) -> None:
     """Runs in a background thread so the webhook can answer Telegram immediately."""
     settings = get_settings()
@@ -78,6 +123,7 @@ def process_message(chat_id: int, text: str | None) -> None:
             )
             reply = agent_module.answer(session, text, ctx, get_cv_text(), get_memory())
         telegram.send_message(chat_id, reply)
+        logger.info("reply sent to chat %s", chat_id)
     except Exception:
         logger.exception("failed to handle message for session %s", session)
         try:
@@ -106,5 +152,6 @@ async def telegram_webhook(request: Request, background_tasks: BackgroundTasks) 
         return {"ok": True}
 
     text = message.get("text") if "text" in message else None
+    logger.info("update received from chat %s (%s)", chat_id, "text" if text is not None else "non-text")
     background_tasks.add_task(process_message, chat_id, text)
     return {"ok": True}

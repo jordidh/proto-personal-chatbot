@@ -216,6 +216,16 @@ Google Calendar
 
 ## Changelog
 
+### v0.2.0 — 2026-12-10
+
+**Added**
+- The log shows whether the Telegram connection works. At startup it reports the bot name and the registered webhook, or the error if the token is wrong.
+- The log shows each incoming message (chat ID and whether it is text) and each reply sent. Message text is not logged.
+- `scripts/set_webhook.py` checks the connection, registers the webhook, reads it back, and reports any error.
+
+**Fixed**
+- The bot token no longer appears in the logs, through request URLs or error messages.
+
 ### v0.1.1 — 2026-12-10
 
 **Changed**

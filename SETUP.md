@@ -106,6 +106,12 @@ deploying.
 
 6. Open your bot in Telegram and send `/start`, then a question about your experience.
 
+   Check the logs in Railway (**Deployments → View logs**). At startup you should see
+   `Telegram connection OK: bot @<name>` and `Telegram webhook set to ...`. If you see
+   `Telegram connection FAILED`, check `TELEGRAM_BOT_TOKEN`. For each message you should see
+   `update received from chat ...` and then `reply sent to chat ...`. A failed reply is logged
+   as an error with Telegram's own description.
+
 Check `https://<your-app>.up.railway.app/health` for `{"status":"ok"}`.
 
 ## How it works
