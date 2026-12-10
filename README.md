@@ -216,6 +216,15 @@ Google Calendar
 
 ## Changelog
 
+### v0.3.0 — 2026-12-10
+
+**Changed**
+- The default AI model is now Claude Sonnet (`anthropic/claude-sonnet-5-5`) instead of `gpt-4o-mini`. Set `ANTHROPIC_API_KEY`; set `LLM_MODEL` to keep another model.
+- `requirements.txt` installs CrewAI's Anthropic extra, which the Claude model needs.
+
+**Fixed**
+- The setup scripts must be run as modules from the project root: `python -m scripts.google_auth` and `python -m scripts.set_webhook`. The file-path form failed with `No module named 'app'`.
+
 ### v0.2.0 — 2026-12-10
 
 **Added**

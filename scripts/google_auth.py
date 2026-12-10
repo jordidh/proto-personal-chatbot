@@ -3,7 +3,7 @@
 1. In Google Cloud Console, enable the Google Calendar API and the Google Drive API.
 2. Create an OAuth client ID of type "Desktop app" and download it as credentials.json
    into the project root.
-3. Run:  python scripts/google_auth.py
+3. Run:  python -m scripts.google_auth
 4. Sign in with the Google account whose calendar should be used.
 5. Copy the contents of token.json into the GOOGLE_TOKEN_JSON variable on your host.
 

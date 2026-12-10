@@ -74,7 +74,7 @@ def check_telegram_connection() -> None:
     url = info.get("url") or ""
     if not url:
         logger.warning(
-            "Telegram webhook is NOT set. Run scripts/set_webhook.py with this server's URL."
+            "Telegram webhook is NOT set. Run `python -m scripts.set_webhook <url>` with this server's URL."
         )
         return
     logger.info(

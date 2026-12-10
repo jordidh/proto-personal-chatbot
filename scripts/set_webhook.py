@@ -2,7 +2,7 @@
 
 Usage:
   TELEGRAM_BOT_TOKEN=... TELEGRAM_WEBHOOK_SECRET=... \
-    python scripts/set_webhook.py https://your-app.up.railway.app
+    python -m scripts.set_webhook https://your-app.up.railway.app
 
 Run it once after each deployment that changes the public URL.
 """
@@ -18,7 +18,7 @@ from app.telegram import TelegramClient, TelegramError
 
 def main() -> None:
     if len(sys.argv) != 2:
-        sys.exit("Usage: python scripts/set_webhook.py <https://your-host>")
+        sys.exit("Usage: python -m scripts.set_webhook <https://your-host>")
 
     base_url = sys.argv[1].rstrip("/")
     token = os.environ.get("TELEGRAM_BOT_TOKEN")

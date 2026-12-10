@@ -25,8 +25,8 @@ class Settings:
     telegram_bot_token: str
     telegram_webhook_secret: str
 
-    # LLM (any model string CrewAI/LiteLLM understands, e.g. "gpt-4o-mini",
-    # "gemini/gemini-2.0-flash", "anthropic/claude-sonnet-5-5")
+    # LLM (any model string CrewAI/LiteLLM understands, e.g. "anthropic/claude-sonnet-5-5",
+    # "gpt-4o-mini", "gemini/gemini-2.0-flash")
     llm_model: str
     llm_max_tokens: int
 
@@ -63,7 +63,7 @@ def get_settings() -> Settings:
     return Settings(
         telegram_bot_token=telegram_token,
         telegram_webhook_secret=webhook_secret,
-        llm_model=_env("LLM_MODEL", "gpt-4o-mini"),
+        llm_model=_env("LLM_MODEL", "anthropic/claude-sonnet-5-5"),
         llm_max_tokens=_env_int("LLM_MAX_TOKENS", 350),
         google_token_json=_env("GOOGLE_TOKEN_JSON"),
         google_token_file=_env("GOOGLE_TOKEN_FILE", "token.json"),

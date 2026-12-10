@@ -61,10 +61,11 @@ answers experience questions only from this file.
 
 ## 4. LLM key
 
-Create an API key for the model provider you want (OpenAI by default). Set `LLM_MODEL` to any
-model string CrewAI supports, for example `gpt-4o-mini`, `gemini/gemini-2.0-flash` or
-`anthropic/claude-sonnet-5-5`, together with the matching key variable (`OPENAI_API_KEY`,
-`GEMINI_API_KEY`, `ANTHROPIC_API_KEY`). Set a monthly spending limit in the provider's dashboard.
+The app uses Claude (Anthropic) by default. Create an API key in the Anthropic Console and
+set `ANTHROPIC_API_KEY`. `LLM_MODEL` defaults to `anthropic/claude-sonnet-5-5`; you only need to
+set it to use another model, for example `anthropic/claude-haiku-5-5` (cheaper) or a model from
+another provider such as `gemini/gemini-2.0-flash` (with `GEMINI_API_KEY`). Set a monthly
+spending limit in the provider's dashboard.
 
 ## 5. Local run (optional)
 
@@ -89,8 +90,8 @@ deploying.
    | --- | --- |
    | `TELEGRAM_BOT_TOKEN` | token from BotFather |
    | `TELEGRAM_WEBHOOK_SECRET` | the random secret you chose |
-   | `LLM_MODEL` | e.g. `gpt-4o-mini` |
-   | `OPENAI_API_KEY` (or the key for your provider) | your key |
+   | `ANTHROPIC_API_KEY` | your Anthropic API key |
+   | `LLM_MODEL` | optional; defaults to `anthropic/claude-sonnet-5-5` |
    | `GOOGLE_TOKEN_JSON` | the **entire contents** of `token.json` on one line |
    | `CV_PDF_DRIVE_FILE_ID` | the Drive file ID of your CV PDF |
    | `TIMEZONE` | e.g. `Europe/Madrid` |
@@ -101,7 +102,7 @@ deploying.
 
    ```bash
    TELEGRAM_BOT_TOKEN=... TELEGRAM_WEBHOOK_SECRET=... \
-     python scripts/set_webhook.py https://<your-app>.up.railway.app
+     python -m scripts.set_webhook https://<your-app>.up.railway.app
    ```
 
 6. Open your bot in Telegram and send `/start`, then a question about your experience.
