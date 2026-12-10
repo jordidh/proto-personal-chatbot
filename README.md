@@ -216,9 +216,15 @@ Google Calendar
 
 ## Changelog
 
+### v0.1.1 — 2026-12-10
+
+**Changed**
+- Contact details (phone number and email) removed from the sample CV in `data/cv.md`.
+
 ### v0.1.0 — 2026-12-10
 
-**Added**
+**Added**:
+
 - Telegram chatbot that answers questions about your experience using only your CV (`data/cv.md`).
 - Sends your CV PDF from Google Drive on request.
 - Books 30-minute work meetings in Google Calendar, with booking rules for working hours, notice period, booking window and one active booking per email address.
