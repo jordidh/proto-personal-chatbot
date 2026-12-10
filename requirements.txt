@@ -1,0 +1,8 @@
+crewai==1.15.51
+fastapi==0.166.0
+uvicorn[standard]==0.56.0
+httpx==0.28.1
+google-api-python-client==2.204.0
+google-auth==2.63.4
+google-auth-oauthlib==1.5.0
+tzdata==2026.6
