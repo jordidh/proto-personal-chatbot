@@ -216,6 +216,11 @@ Google Calendar
 
 ## Changelog
 
+### v0.3.1 — 2026-12-22
+
+**Changed**
+- Phone number and email removed from the sample CV in `data/cv.md` again. The CV content was updated in the same change.
+
 ### v0.3.0 — 2026-12-10
 
 **Changed**
